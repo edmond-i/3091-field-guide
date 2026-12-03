@@ -58,3 +58,32 @@
   .ab-dot{fill:var(--unit-soln);stroke:var(--surface,#fff);stroke-width:1.5;}
   .ab-dot2{fill:var(--unit-thermo);stroke:var(--surface,#fff);stroke-width:1.5;}
   .ab-st{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;fill:var(--unit-acid);}
+  /* ---------- units 19-21 figures ---------- */
+  .ec-glass{fill:none;stroke:var(--ink-soft);stroke-width:2;}
+  .ec-liq{fill:var(--unit-echem-soft);opacity:.75;}
+  .ec-an{fill:var(--ink-soft);opacity:.75;}
+  .ec-cat{fill:var(--unit-echem);}
+  .ec-bridge{fill:none;stroke:var(--unit-phase);stroke-width:16;stroke-linejoin:round;opacity:.3;}
+  .ec-wire{fill:none;stroke:var(--ink);stroke-width:2;}
+  .ec-flow{fill:none;stroke:var(--unit-echem);stroke-width:2;}
+  .ec-meter{fill:var(--unit-echem-soft);stroke:var(--unit-echem);stroke-width:1.6;}
+  .ec-big{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700;fill:var(--ink);}
+  .ec-t{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;fill:var(--unit-echem);}
+  .ec-tri{fill:var(--unit-echem-soft);fill-opacity:.5;stroke:var(--unit-echem);stroke-width:2;}
+  .ec-node{fill:var(--unit-echem-soft);stroke:var(--unit-echem);stroke-width:1.8;}
+  .pd-s{fill:var(--unit-binary-soft);opacity:.8;}
+  .pd-l{fill:var(--unit-phase-soft);opacity:.85;}
+  .pd-g{fill:var(--unit-echem-soft);opacity:.6;}
+  .pd-two{fill:var(--unit-phase-soft);stroke:none;}
+  .pd-ss{fill:var(--unit-binary-soft);stroke:none;}
+  .pd-line{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+  .pd-liq{fill:none;stroke:var(--unit-echem);stroke-width:2.6;stroke-linejoin:round;}
+  .pd-sol{fill:none;stroke:var(--unit-binary);stroke-width:2.6;stroke-linejoin:round;}
+  .pd-solv{fill:none;stroke:var(--unit-phase);stroke-width:2.2;stroke-linejoin:round;}
+  .pd-dash{stroke:var(--ink-soft);stroke-width:1.4;stroke-dasharray:5 4;}
+  .pd-tie{stroke:var(--ink);stroke-width:2.2;}
+  .pd-dot{fill:var(--unit-binary);stroke:var(--surface,#fff);stroke-width:1.5;}
+  .pd-dot2{fill:var(--unit-echem);stroke:var(--surface,#fff);stroke-width:1.5;}
+  .pd-dot3{fill:var(--ink);stroke:var(--surface,#fff);stroke-width:1.5;}
+  .pd-h{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;fill:var(--ink);}
+  .pd-t{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;fill:var(--unit-binary);}

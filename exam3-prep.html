@@ -53,6 +53,12 @@
     --unit-acid-soft:#E4F1CC;
     --unit-ksp:#9D174D;
     --unit-ksp-soft:#F8E1EA;
+    --unit-echem:#A16207;
+    --unit-echem-soft:#FBF0D3;
+    --unit-phase:#0E7490;
+    --unit-phase-soft:#D9F1F6;
+    --unit-binary:#4338CA;
+    --unit-binary-soft:#E6E5FB;
     --warn:#AE4A2E;
     --warn-soft:#FAEBE4;
     --good:#1E8F74;
@@ -103,6 +109,12 @@
       --unit-acid-soft:#26310F;
       --unit-ksp:#F9A8D4;
       --unit-ksp-soft:#3A1A2A;
+    --unit-echem:#FCD34D;
+    --unit-echem-soft:#33270A;
+    --unit-phase:#67E8F9;
+    --unit-phase-soft:#0D2C33;
+    --unit-binary:#A5B4FC;
+    --unit-binary-soft:#20224A;
       --warn:#E89579;
       --warn-soft:#3A241C;
       --good:#6FD5B9;
@@ -153,6 +165,12 @@
       --unit-acid-soft:#26310F;
       --unit-ksp:#F9A8D4;
       --unit-ksp-soft:#3A1A2A;
+    --unit-echem:#FCD34D;
+    --unit-echem-soft:#33270A;
+    --unit-phase:#67E8F9;
+    --unit-phase-soft:#0D2C33;
+    --unit-binary:#A5B4FC;
+    --unit-binary-soft:#20224A;
     --warn:#E89579;
     --warn-soft:#3A241C;
     --good:#6FD5B9;
@@ -756,6 +774,35 @@
   .ab-dot{fill:var(--unit-soln);stroke:var(--surface,#fff);stroke-width:1.5;}
   .ab-dot2{fill:var(--unit-thermo);stroke:var(--surface,#fff);stroke-width:1.5;}
   .ab-st{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;fill:var(--unit-acid);}
+  /* ---------- units 19-21 figures ---------- */
+  .ec-glass{fill:none;stroke:var(--ink-soft);stroke-width:2;}
+  .ec-liq{fill:var(--unit-echem-soft);opacity:.75;}
+  .ec-an{fill:var(--ink-soft);opacity:.75;}
+  .ec-cat{fill:var(--unit-echem);}
+  .ec-bridge{fill:none;stroke:var(--unit-phase);stroke-width:16;stroke-linejoin:round;opacity:.3;}
+  .ec-wire{fill:none;stroke:var(--ink);stroke-width:2;}
+  .ec-flow{fill:none;stroke:var(--unit-echem);stroke-width:2;}
+  .ec-meter{fill:var(--unit-echem-soft);stroke:var(--unit-echem);stroke-width:1.6;}
+  .ec-big{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700;fill:var(--ink);}
+  .ec-t{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;fill:var(--unit-echem);}
+  .ec-tri{fill:var(--unit-echem-soft);fill-opacity:.5;stroke:var(--unit-echem);stroke-width:2;}
+  .ec-node{fill:var(--unit-echem-soft);stroke:var(--unit-echem);stroke-width:1.8;}
+  .pd-s{fill:var(--unit-binary-soft);opacity:.8;}
+  .pd-l{fill:var(--unit-phase-soft);opacity:.85;}
+  .pd-g{fill:var(--unit-echem-soft);opacity:.6;}
+  .pd-two{fill:var(--unit-phase-soft);stroke:none;}
+  .pd-ss{fill:var(--unit-binary-soft);stroke:none;}
+  .pd-line{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+  .pd-liq{fill:none;stroke:var(--unit-echem);stroke-width:2.6;stroke-linejoin:round;}
+  .pd-sol{fill:none;stroke:var(--unit-binary);stroke-width:2.6;stroke-linejoin:round;}
+  .pd-solv{fill:none;stroke:var(--unit-phase);stroke-width:2.2;stroke-linejoin:round;}
+  .pd-dash{stroke:var(--ink-soft);stroke-width:1.4;stroke-dasharray:5 4;}
+  .pd-tie{stroke:var(--ink);stroke-width:2.2;}
+  .pd-dot{fill:var(--unit-binary);stroke:var(--surface,#fff);stroke-width:1.5;}
+  .pd-dot2{fill:var(--unit-echem);stroke:var(--surface,#fff);stroke-width:1.5;}
+  .pd-dot3{fill:var(--ink);stroke:var(--surface,#fff);stroke-width:1.5;}
+  .pd-h{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;fill:var(--ink);}
+  .pd-t{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;fill:var(--unit-binary);}
   
 
   .ex-shell{max-width:900px;margin:0 auto;padding:20px 16px 80px;}
@@ -794,7 +841,7 @@
     <div class="box-head">Read this first</div>
     <ul style="margin-bottom:0">
       <li><b>In the guide:</b> L21&ndash;L28 slide by slide and Recitations 14, 15, 16, 17, 19 and 20 (Units 12&ndash;18). Items the slides do not state are tagged <span class="pill" style="--c:var(--ink-soft);--c-soft:var(--line-soft)">extra</span>.</li>
-      <li><b>Not available to me:</b> <b>Recitations 13 and 18</b>, the problem sets for this stretch, and any <b>past Exam 3</b>. The Drive folder only has the Fall 2024 quizzes, so the &ldquo;likely question types&rdquo; below come from <b>2024 Quizzes 7, 8 and 9</b>, the recitation problems and the practice questions, not from a real exam. <b>Phase diagrams (2024 Quiz 9) are not in L21&ndash;L28</b> as far as the slides I have show; if your exam includes them I have not covered them.</li>
+      <li><b>Not available to me:</b> <b>Recitations 13 and 18</b>, the problem sets for this stretch, and any <b>past Exam 3</b>. The Drive folder only has the Fall 2024 quizzes, so the &ldquo;likely question types&rdquo; below come from <b>2024 Quizzes 7, 8 and 9</b>, the recitation problems and the practice questions, not from a real exam. <b>Phase diagrams (2024 Quiz 9) are not in L21&ndash;L28</b>: this year they come in L30&ndash;L31, now in Units 20&ndash;21 of the Field Guide. If your exam includes them, study those units too.</li>
       <li><b>Check this year&rsquo;s rules</b> on aid sheets and equation sheets; I do not know them.</li>
       <li><b>Slide errors to know:</b> Rec 17 prints van&rsquo;t Hoff with &Delta;S&deg;/T (it should be &Delta;S&deg;/R); Rec 19 calls K<sub>w</sub> a &ldquo;solubility product&rdquo; (it is the water ion product); the L24 slide lists K = 2.7&times;10<sup>8</sup> for ammonia at 300 K while Unit 13&rsquo;s &Delta;G&deg; gives about 5&times;10<sup>5</sup>. Use the data the question gives.</li>
     </ul>

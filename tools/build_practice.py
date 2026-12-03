@@ -20,7 +20,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import practice_lib as L  # noqa: E402
 
-for letter in "abcdefghijk":
+for letter in "abcdefghijklmn":
     exec(compile(open(os.path.join(HERE, "practice_bank_%s.py" % letter)).read(), "practice_bank_%s.py" % letter, "exec"), {"__name__": "bank"})
 
 # ---------------------------------------------------------------- inline subsets for the Field Guide
@@ -42,6 +42,9 @@ INLINE = {
     "unit16": ["solutions-1", "solutions-2", "solutions-3", "solutions-4", "solutions-5", "solutions-7", "solutions-9", "solutions-10", "solutions-11", "solutions-13", "solutions-14"],
     "unit17": ["acidbase-1", "acidbase-3", "acidbase-4", "acidbase-5", "acidbase-7", "acidbase-8", "acidbase-11", "acidbase-13", "acidbase-14", "acidbase-16", "acidbase-17", "acidbase-18", "acidbase-21", "acidbase-22", "acidbase-23", "acidbase-24", "acidbase-26", "acidbase-28"],
     "unit18": ["ksp-1", "ksp-2", "ksp-3", "ksp-4", "ksp-5", "ksp-7", "ksp-9", "ksp-10", "ksp-11", "ksp-13", "ksp-15", "ksp-16", "ksp-18", "ksp-19", "ksp-20", "ksp-22", "ksp-25"],
+    "unit19": ["echem-%d" % i for i in (1, 3, 5, 6, 8, 9, 10, 11, 12, 15, 16, 19, 21, 23, 25, 27, 30, 33)],
+    "unit20": ["phase-%d" % i for i in (1, 3, 4, 6, 7, 8, 9, 10, 12, 14, 16)],
+    "unit21": ["binary-%d" % i for i in (3, 5, 7, 9, 12, 13, 14, 15, 16, 18, 20, 23, 24, 25, 26, 31, 32)],
     "unit11": ["diffusion-1", "diffusion-3", "diffusion-4", "diffusion-5", "diffusion-6", "diffusion-7", "diffusion-11", "diffusion-12"],
 }
 LEADS = {
@@ -62,6 +65,9 @@ LEADS = {
     "unit16": "Solutions: the three-step enthalpy picture, like dissolves like, and unit conversions (molality vs molarity).",
     "unit17": "Acids and bases: definitions, conjugate pairs, pH arithmetic, K<sub>a</sub> and pK<sub>a</sub>, Henderson&ndash;Hasselbalch and titration curves (Rec 19 problems 1&ndash;4 are here).",
     "unit18": "K<sub>sp</sub> and molar solubility, Q vs K<sub>sp</sub>, the common-ion effect, pH and complexation (Rec 20 problems 1&ndash;3 are here).",
+    "unit19": "Redox bookkeeping, balancing, cell potentials, &Delta;G = &minus;nFE and the Nernst equation (Rec 21 problems 1&ndash;2 are here).",
+    "unit20": "Read the one-component diagram, then count degrees of freedom with F = C &minus; P + Z (Rec 22 problem 1 is here).",
+    "unit21": "Tie lines, the lever rule, eutectics and steel. Draw the tie line on paper before you calculate (Rec 22 problems 2&ndash;3 are here).",
     "unit11": "L20 is light on equations; these questions practise the logic (and the standard Arrhenius / &radic;(Dt) forms, tagged extra).",
 }
 QUIZ_PAGE = "quiz-review.html"
@@ -89,6 +95,9 @@ SLIPS = {
     "solutions": ["Using kg of solution instead of kg of solvent for molality.", "Saying &Delta;H<sub>soln</sub> &gt; 0 means it cannot dissolve (entropy can pay).", "Assuming solubility always rises (or falls) with T from the sign of &Delta;H alone."],
     "acidbase": ["Reversing the sign in pH = &minus;log[H<sup>+</sup>] or forgetting pOH.", "Putting acid over base in Henderson&ndash;Hasselbalch.", "Assuming every equivalence point is at pH 7."],
     "ksp": ["Reporting x instead of [ion] (3x and 2x for Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>).", "Comparing K<sub>sp</sub> across different formula types.", "Forgetting to dilute on mixing before computing Q."],
+    "echem": ["Multiplying E&deg; by a coefficient.", "Dropping the minus sign in &Delta;G = &minus;nFE.", "Flipping the anode&rsquo;s sign and then subtracting it as well."],
+    "phase": ["Using Z = 1 on a pressure&ndash;temperature diagram (it is 2).", "Counting components when the question needs phases.", "Expecting supercooled or supersaturated states on the diagram."],
+    "binary": ["Using the near arm instead of the far arm in the lever rule.", "Quoting the overall composition as the composition of a phase.", "Calling a solid &rarr; two solids reaction a eutectic."],
     "diffusion": ["Q in kJ with R in J.", "Reading &ldquo;steeper&rdquo; as &ldquo;faster&rdquo;.", "Forgetting that depth goes as the square root of time."],
 }
 QUIZMAP = [
@@ -100,10 +109,12 @@ QUIZMAP = [
     ("Quiz 6", "lattice, miller, defects", "L16&ndash;L18", "BCC planar density; equivalent planes; Bragg&rsquo;s law; interstitial vs substitutional; work hardening"),
     ("Quiz 7", "kinetics", "L21&ndash;L22", "label lines on a log k vs 1/T plot by E<sub>a</sub>; what removing a catalyst does; why a cold catalytic converter pollutes; energy balance (J, kJ, MJ)"),
     ("Quiz 8", "equil, thermo, catalysis", "L23&ndash;L25", "RICE table and K; Q vs K and which way it shifts; Le Ch&acirc;telier and the catalyst; K and &Delta;G&deg; (2024: Sabatier volcano, CO vs O<sub>2</sub> in hemoglobin)"),
-    ("L26&ndash;L28 topics", "solutions, acidbase, ksp", "L26&ndash;L28", "solutions, pH and K<sub>a</sub>, titration, K<sub>sp</sub>: not a past quiz; the 2024 Quiz 9 was on phase diagrams, which are not in the guide yet"),
+    ("L26&ndash;L28 topics", "solutions, acidbase, ksp", "L26&ndash;L28", "solutions, pH and K<sub>a</sub>, titration, K<sub>sp</sub> (not one of the past quizzes in the folder)"),
+    ("Quiz 9", "phase, binary", "L30&ndash;L31", "iron&ndash;carbon diagram: phases at a point, degrees of freedom, what changes on cooling (2024 also asked about eutectic free-energy curves, which the 2026 lectures here do not cover)"),
+    ("L29 topics", "echem", "L29, Rec 21", "oxidation states, balancing, cell potential, &Delta;G = &minus;nFE, Nernst, batteries"),
 ]
 
-TOPIC_ORDER = ["gas", "bohr", "config", "trends", "ionic", "lewis", "vsepr", "hybmo", "imf", "bands", "lattice", "miller", "defects", "diffusion", "kinetics", "laws", "thermo", "equil", "catalysis", "solutions", "acidbase", "ksp"]
+TOPIC_ORDER = ["gas", "bohr", "config", "trends", "ionic", "lewis", "vsepr", "hybmo", "imf", "bands", "lattice", "miller", "defects", "diffusion", "kinetics", "laws", "thermo", "equil", "catalysis", "solutions", "acidbase", "ksp", "echem", "phase", "binary"]
 UNIT_OF_TOPIC = {k: v["unit"] for k, v in L.TOPICS.items()}
 
 
@@ -184,7 +195,7 @@ def build_quiz_page():
   <header class="hero">
     <div class="hero-eyebrow"><span class="dot"></span> MIT 3.091 &middot; Fall 2026 &middot; quiz prep</div>
     <h1>Quiz Review: <em>the page to open before any quiz</em></h1>
-    <p class="sub">%d practice questions with worked solutions, grouped by what the quizzes actually ask. Every answer can be checked instantly, wrong answers go on your retry list, and a timed mode runs a 10-minute mock quiz drawn from the topics you choose. Modelled on the past quizzes in your Drive folder (Fall 2024, Q1&ndash;Q8) and on the recitations and on the recitations. The questions are written for this guide with new numbers (a few are close variants of a recitation problem and say so in their tag).</p>
+    <p class="sub">%d practice questions with worked solutions, grouped by what the quizzes actually ask. Every answer can be checked instantly, wrong answers go on your retry list, and a timed mode runs a 10-minute mock quiz drawn from the topics you choose. Modelled on the past quizzes in your Drive folder (Fall 2024, Q1&ndash;Q9) and on the recitations. The questions are written for this guide with new numbers (a few are close variants of a recitation problem and say so in their tag).</p>
     <div class="hero-stats"><span class="stat-pill"><b>%d</b> questions</span><span class="stat-pill"><b>%d</b> auto-checked</span><span class="stat-pill"><b>%d</b> topics</span><a class="stat-pill stat-link" href="exam3-prep.html">&#9733; Exam 3 prep</a><a class="stat-pill stat-link" href="exam2-prep.html">&#9733; Exam 2 prep</a><a class="stat-pill stat-link" href="index.html">&larr; the Field Guide</a></div>
   </header>
 
@@ -199,13 +210,13 @@ def build_quiz_page():
     </ul>
     <h4>The past quizzes at a glance</h4>
     <div class="tscroll"><table class="data qr-map"><thead><tr><th>Quiz</th><th>Topics here</th><th class="wrap">What was asked</th></tr></thead><tbody>%s</tbody></table></div>
-    <p class="small">Quiz 9 in the same Drive folder (phase diagrams) is not covered here yet; the 2026 course has not reached it (Quizzes 7 and 8, kinetics and equilibrium, are covered by the last two topics). The Fall 2024 files also contain a few answer-key slips (Quiz 2 &ldquo;half-full 3d&rdquo; for Co<sup>2+</sup>, Quiz 6 d<sub>110</sub>); the questions below flag them.</p>
+    <p class="small">The Fall 2024 files also contain a few answer-key slips (Quiz 2 &ldquo;half-full 3d&rdquo; for Co<sup>2+</sup>, Quiz 6 d<sub>110</sub>); the questions below flag them.</p>
   </div>
 
   <div class="pq-quizbox" id="pq-quiz">
     <h3>Timed mock quiz</h3>
     <p style="margin:0 0 6px">Random questions from the topics you tick (only auto-checked ones), solutions hidden until you submit or the clock ends. Real quizzes give you 10 minutes.</p>
-    <div class="qr-presets"><button class="pq-chip" type="button" data-preset="gas,bohr">Quiz 1 style</button><button class="pq-chip" type="button" data-preset="config,trends">Quiz 2 style</button><button class="pq-chip" type="button" data-preset="ionic,lewis">Quiz 3 style</button><button class="pq-chip" type="button" data-preset="vsepr,hybmo,imf">Quiz 4 style</button><button class="pq-chip" type="button" data-preset="bands">Quiz 5 style</button><button class="pq-chip" type="button" data-preset="lattice,miller,defects">Quiz 6 style</button><button class="pq-chip" type="button" data-preset="kinetics,laws,thermo">Kinetics &amp; thermo</button><button class="pq-chip" type="button" data-preset="thermo,equil,catalysis">Quiz 8 style: equilibrium &amp; catalysis</button><button class="pq-chip" type="button" data-preset="solutions,acidbase,ksp">Solutions, acids &amp; K<sub>sp</sub></button><button class="pq-chip" type="button" data-preset="kinetics,laws,thermo,equil,catalysis,solutions,acidbase,ksp" data-n="14" data-min="50">&#9733; Exam 3 mock (L21&ndash;L28)</button><button class="pq-chip" type="button" data-preset="lewis,vsepr,hybmo,imf,bands,lattice,miller,defects,diffusion" data-n="12" data-min="40">&#9733; Exam 2 mock (L10&ndash;L20)</button><button class="pq-chip" type="button" data-preset="all">everything</button></div>
+    <div class="qr-presets"><button class="pq-chip" type="button" data-preset="gas,bohr">Quiz 1 style</button><button class="pq-chip" type="button" data-preset="config,trends">Quiz 2 style</button><button class="pq-chip" type="button" data-preset="ionic,lewis">Quiz 3 style</button><button class="pq-chip" type="button" data-preset="vsepr,hybmo,imf">Quiz 4 style</button><button class="pq-chip" type="button" data-preset="bands">Quiz 5 style</button><button class="pq-chip" type="button" data-preset="lattice,miller,defects">Quiz 6 style</button><button class="pq-chip" type="button" data-preset="kinetics,laws,thermo">Kinetics &amp; thermo</button><button class="pq-chip" type="button" data-preset="thermo,equil,catalysis">Quiz 8 style: equilibrium &amp; catalysis</button><button class="pq-chip" type="button" data-preset="solutions,acidbase,ksp">Solutions, acids &amp; K<sub>sp</sub></button><button class="pq-chip" type="button" data-preset="echem">Electrochemistry</button><button class="pq-chip" type="button" data-preset="phase,binary">Quiz 9 style: phase diagrams</button><button class="pq-chip" type="button" data-preset="kinetics,laws,thermo,equil,catalysis,solutions,acidbase,ksp" data-n="14" data-min="50">&#9733; Exam 3 mock (L21&ndash;L28)</button><button class="pq-chip" type="button" data-preset="lewis,vsepr,hybmo,imf,bands,lattice,miller,defects,diffusion" data-n="12" data-min="40">&#9733; Exam 2 mock (L10&ndash;L20)</button><button class="pq-chip" type="button" data-preset="all">everything</button></div>
     <div class="qz-row"><div id="qz-topics">%s</div></div>
     <div class="qz-row"><label>Questions <select id="qz-n"><option>4</option><option selected>5</option><option>8</option><option>10</option></select></label><label>Minutes <select id="qz-min"><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label><button class="pq-btn" id="qz-start" type="button">Start</button><span id="qz-msg" class="small"></span></div>
   </div>
